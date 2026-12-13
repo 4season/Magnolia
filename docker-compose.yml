@@ -1,0 +1,17 @@
+services:
+  redroid:
+    image: redroid/redroid:11.0.0-latest
+    container_name: redroid
+    privileged: true
+    # pull: always
+    ports:
+      - "4165:5555"
+    volumes:
+      - "./redroid:/data"
+    stdin_open: true
+    tty: true
+    command:
+      - androidboot.redroid_gpu_mode=guest
+      - ro.product.model=SM-T970
+      - ro.product.brand=Samsung
+    restart: unless-stopped
